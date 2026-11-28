@@ -1,0 +1,276 @@
+[
+  {
+    "id": "intro",
+    "tag": "",
+    "lines": [
+      { "t": "Take a cup of coffee and give it a slow, gentle stir." },
+      { "t": "Once the swirling settles, here's a strange claim: at least one tiny bit of coffee ends up exactly where it started." },
+      { "t": "Or take a map of your city, crumple it up without tearing it, and drop it on the ground somewhere inside the city." },
+      { "t": "There will always be at least one point on that crumpled map lying directly above the real place it represents." },
+      { "t": "Both are pictures of a single theorem, proved by the Dutch mathematician L. E. J. Brouwer around 1910.", "s": "Both are pictures of a single theorem, proved by the Dutch mathematician Brower, around nineteen ten." },
+      { "t": "It's called Brouwer's fixed point theorem, and it's one of the first big successes of a subject called algebraic topology." },
+      { "t": "In this video we won't take anything on faith. We'll define every word, see why every assumption matters, and then genuinely prove it." },
+      { "t": "You don't need any background. Just a bit of patience." }
+    ]
+  },
+  {
+    "id": "stage",
+    "tag": "1 · the stage",
+    "lines": [
+      { "t": "Let's start with the stage where everything happens: a flat plane." },
+      { "t": "Pick a center point, called the origin, and two perpendicular directions. Now every point is described by two numbers: how far across, and how far up." },
+      { "t": "We write a point as a pair of numbers, like this." },
+      { "t": "The distance between two points comes straight from Pythagoras: square the horizontal gap, square the vertical gap, add them, and take the square root." },
+      { "t": "The length of a single point just means its distance from the origin." },
+      { "t": "Now, the main character. The closed unit disk is the set of all points whose length is at most one." },
+      { "t": "Read that curly bracket notation as: all points p in the plane, such that the length of p is at most one." },
+      { "t": "The word closed means the edge is included. The edge itself, the points at distance exactly one, is the unit circle. We'll call it S one." },
+      { "t": "Keep these two in mind: the filled disk, and its boundary circle. The whole story is about how they relate." }
+    ]
+  },
+  {
+    "id": "functions",
+    "tag": "2 · functions",
+    "lines": [
+      { "t": "Next: what exactly is a function from the disk to itself?" },
+      { "t": "It's a rule. You hand it any point p in the disk, and it hands back exactly one point, written f of p, which is also in the disk." },
+      { "t": "We write it like this. The arrow between the two disks says where inputs come from, and where outputs land." },
+      { "t": "Here's an example: rotate everything a quarter turn around the origin. Watch where each point goes." },
+      { "t": "A handy way to see a whole function at once is with arrows: from each point, an arrow pointing toward where it gets sent. We'll draw them shortened, so they don't crowd each other." },
+      { "t": "Another example: pull every point halfway toward a chosen spot, a. The output is the average of p and a." },
+      { "t": "One picture of arrows like this shows you the entire function." }
+    ]
+  },
+  {
+    "id": "continuity",
+    "tag": "3 · continuity",
+    "lines": [
+      { "t": "Brouwer's theorem is only about continuous functions, so we need to say precisely what continuous means." },
+      { "t": "The intuition: nearby inputs go to nearby outputs. No tearing, no teleporting." },
+      { "t": "To make that precise, play a game. Your opponent draws a target circle around the output, f of p, with some tiny radius. We call that radius epsilon." },
+      { "t": "You win if you can draw a circle around the input p, with some radius delta, so small that every point inside it lands inside their target." },
+      { "t": "If they shrink the target, you're allowed to shrink your circle too." },
+      { "t": "A function is continuous when you can win this game at every point p, no matter how small the target." },
+      { "t": "Written out in full: for every epsilon bigger than zero, there's a delta bigger than zero, so that whenever two inputs are closer than delta, their outputs are closer than epsilon." },
+      { "t": "Now a function that loses. It sends the whole left half of the disk to one spot, and the right half to another." },
+      { "t": "Put p right on the dividing line. However small your circle, it contains points from both halves, and their outputs are far apart. So this function is not continuous." }
+    ]
+  },
+  {
+    "id": "fixed",
+    "tag": "4 · fixed points",
+    "lines": [
+      { "t": "Now the star of the show. A fixed point of f is a point the function leaves exactly where it is: f of p equals p." },
+      { "t": "In the arrow picture, it's a spot where the arrow has length zero." },
+      { "t": "Our quarter turn rotation has one: the origin. Everything else swings around it, but the origin stays put." },
+      { "t": "The pull toward a map has one too: the point a itself, since the average of a with itself is just a." },
+      { "t": "A reflection across a line has infinitely many: every point on the mirror line." },
+      { "t": "So here's the theorem, stated properly. Every continuous function from the closed disk to itself has at least one fixed point." },
+      { "t": "It doesn't matter how wild the function is. As long as it's continuous, and stays inside the disk, some point doesn't move." }
+    ]
+  },
+  {
+    "id": "hypotheses",
+    "tag": "5 · every word matters",
+    "lines": [
+      { "t": "Before proving it, let's check that every word in that statement is doing real work." },
+      { "t": "First, continuity. Send the left half to a spot on the right, and the right half to a spot on the left. Nothing stays put, but the map tears the disk down the middle." },
+      { "t": "Second, the edge. Take the open disk, with its edge removed, and pull every point halfway toward a point e on the edge." },
+      { "t": "The only point that could stay put is e itself, and we threw the edge away. So, no fixed point." },
+      { "t": "Third, the shape. Cut a hole out of the middle to make a ring, and rotate the ring. Every single point moves." },
+      { "t": "That last one is the real clue. Somehow, the theorem is sensing that the disk has no holes. And detecting holes is exactly what algebraic topology is built for." }
+    ]
+  },
+  {
+    "id": "oned",
+    "tag": "6 · one dimension",
+    "lines": [
+      { "t": "Let's warm up in one dimension. There, the disk becomes a closed interval: all the numbers from zero to one, including both ends." },
+      { "t": "A continuous function from this interval to itself can be drawn as a graph inside a unit square, without lifting the pen." },
+      { "t": "A fixed point is where f of x equals x, which means the graph touches the diagonal line." },
+      { "t": "The graph starts on the left wall, at or above the diagonal, and ends on the right wall, at or below it. So it looks like it must cross. Let's make that airtight." },
+      { "t": "Define a new function, g of x, equal to f of x minus x. It measures how far the graph sits above the diagonal." },
+      { "t": "At zero, g is just f of zero, which is at least zero. At one, g is f of one minus one, which is at most zero, since f of one can't exceed one." },
+      { "t": "So g starts at or above zero and ends at or below zero. A continuous function doing that must hit zero somewhere in between. That's called the intermediate value theorem." },
+      { "t": "And wherever g is zero, f of x equals x. A fixed point." }
+    ]
+  },
+  {
+    "id": "bisect",
+    "tag": "6 · one dimension",
+    "lines": [
+      { "t": "But why is the intermediate value theorem true? Let's not just trust it." },
+      { "t": "Here's the graph of g. At the left end it's at or above zero. At the right end, it's at or below zero." },
+      { "t": "Check the midpoint. If g is zero there, we're done. If not, one of the two halves still goes from at or above zero, to at or below zero. Keep that half." },
+      { "t": "Repeat. Each step halves the interval, and each new interval sits inside the previous one." },
+      { "t": "These nested intervals close in on a single number, c. This uses a basic property of the real numbers: they have no gaps, so shrinking nested closed intervals always trap an actual number." },
+      { "t": "At every step, g is at or above zero on the left end, and at or below zero on the right end. Both ends converge to c. Since g is continuous, g of c is both at least zero and at most zero. So it's exactly zero." },
+      { "t": "And that's a complete proof of Brouwer's theorem in one dimension." }
+    ]
+  },
+  {
+    "id": "oneretract",
+    "tag": "7 · the key idea",
+    "lines": [
+      { "t": "Here's the idea that unlocks higher dimensions. Let's redo the one dimensional case by contradiction: assume the theorem is false, and watch something impossible happen." },
+      { "t": "So suppose f has no fixed point. Then for every x, f of x is either strictly to the right of x, or strictly to the left." },
+      { "t": "Build a new function, r. Start at f of x, walk toward x, and keep going until you hit an end of the interval. If f pushed x to the right, you land on zero. If it pushed x to the left, you land on one." },
+      { "t": "At the ends, f has no room to push outward. Zero can only be pushed right, and one can only be pushed left. So r of zero is zero, and r of one is one." },
+      { "t": "And r is continuous: if f pushes x to the right, it also pushes every nearby point to the right, so r doesn't change near x." },
+      { "t": "So r would squash the whole interval onto its two endpoints, continuously, without moving either endpoint. But to get from zero to one it would have to jump, and continuous functions can't jump. Contradiction." },
+      { "t": "So the heart of the matter is this: you can't continuously squash a space onto its boundary while holding the boundary still." }
+    ]
+  },
+  {
+    "id": "retraction",
+    "tag": "7 · the key idea",
+    "lines": [
+      { "t": "Let's give that a name in two dimensions. A retraction of the disk onto its boundary circle is a continuous function r, from the disk to the circle, that leaves every point of the circle where it is." },
+      { "t": "Picture the disk as a drum skin glued to its rim. A retraction would slide every point of the skin out onto the rim, without tearing, while the rim stays perfectly still." },
+      { "t": "Try the obvious way: push everything straight outward. It works for every point except the center, which has no single direction to go. A hole tears open right there." },
+      { "t": "Our plan has two steps. Step one: if some continuous function had no fixed point, we could use it to build a retraction." },
+      { "t": "Step two: prove that no retraction can exist. Put them together, and the theorem follows." }
+    ]
+  },
+  {
+    "id": "construct",
+    "tag": "8 · step one",
+    "lines": [
+      { "t": "Step one. Suppose f is continuous, maps the disk into itself, and has no fixed point. So for every p, f of p is a different point from p." },
+      { "t": "Two different points give a direction. Start at f of p, aim through p, and keep going straight until you hit the boundary circle. Call that spot r of p." },
+      { "t": "Any example we can draw will secretly have a fixed point somewhere, because the theorem is true. So in this picture, just look away from it." },
+      { "t": "Doing this for every point gives a function from the disk onto its boundary circle." },
+      { "t": "First requirement: if p is already on the circle, the ray leaves the disk right at p. So r of p equals p on the boundary." },
+      { "t": "Second requirement: continuity. We can write r down explicitly. It's p, plus some amount t, times the direction u, pointing from f of p to p." },
+      { "t": "The little dot here is the dot product: multiply matching coordinates and add them up. And the length of u, squared, is just u dotted with itself." },
+      { "t": "The amount t is chosen so that r of p has length exactly one. That's a quadratic equation in t, and its non negative solution is this." },
+      { "t": "Every piece is built from continuous operations: adding, multiplying, square roots, and dividing by the length of u, which is never zero, precisely because f has no fixed point." },
+      { "t": "So r is a continuous retraction. Step one is done." }
+    ]
+  },
+  {
+    "id": "winding",
+    "tag": "9 · winding numbers",
+    "lines": [
+      { "t": "Step two needs a new tool: a way to count how many times a loop wraps around a point." },
+      { "t": "A loop is a continuous path that ends where it started. We describe it as a function gamma, from the time interval zero to one into the plane, with gamma of zero equal to gamma of one." },
+      { "t": "We'll only use loops that avoid the origin. Then at every moment, the moving point has a direction as seen from the origin, measured by an angle." },
+      { "t": "We measure angles so that one full turn is two pi, about six point two eight. The cosine and sine of an angle are simply the across and up coordinates of the point on the unit circle in that direction." },
+      { "t": "Now imagine standing at the origin, turning your head to follow the point. Your head angle, theta of t, changes continuously." },
+      { "t": "Crucially, we never reset the angle. Going once around and a bit more counts as a full turn plus a bit, not just a bit." },
+      { "t": "When the loop closes up, you're facing the same direction as at the start, so the total change in angle is a whole number of full turns." },
+      { "t": "That whole number is the winding number of the loop." }
+    ]
+  },
+  {
+    "id": "lifting",
+    "tag": "9 · winding numbers",
+    "lines": [
+      { "t": "Wait. Is it obvious that a continuous angle always exists, and that the answer doesn't depend on our choices? Let's check." },
+      { "t": "Any single direction has infinitely many valid angles, all differing by whole turns. The question is whether we can pick one at each moment so that they join up continuously." },
+      { "t": "Since the loop is continuous and stays away from the origin, we can chop time into finitely many short pieces, so that on each piece the point swings through less than a quarter turn." },
+      { "t": "On a piece like that, once the starting angle is chosen, there's exactly one continuous choice for the rest. So we build theta piece by piece, each piece starting where the last one ended." },
+      { "t": "If you'd started from a different angle, every value shifts by the same number of whole turns, so the total change doesn't. The winding number is well defined." },
+      { "t": "The chopping step uses two facts about continuous functions on a closed interval: they stay a definite distance from the origin, and a single delta works everywhere at once. Both are proved with the same halving trick from before." }
+    ]
+  },
+  {
+    "id": "examples",
+    "tag": "9 · winding numbers",
+    "lines": [
+      { "t": "Let's get a feel for it. The unit circle, traced once counterclockwise, has winding number one." },
+      { "t": "Go around twice, and it's two. Go around clockwise, and it's minus one." },
+      { "t": "A loop that doesn't surround the origin has winding number zero. Your head swings back and forth, but there's no net turning." },
+      { "t": "And a constant loop, which just sits at one point the whole time, has winding number zero as well." },
+      { "t": "For the circle, we can read the angle off directly: theta of t is two pi times t. So the total change is two pi, exactly one full turn." }
+    ]
+  },
+  {
+    "id": "leash",
+    "tag": "10 · the dog on a leash",
+    "lines": [
+      { "t": "Here's the key property of winding numbers. Picture a person walking a loop around a lamppost at the origin, with a dog on a leash." },
+      { "t": "Suppose the leash is always shorter than the person's distance to the post. In symbols: the distance between dog and person is always less than the person's distance from the origin." },
+      { "t": "Then the dog is always inside a disk centered on the person that doesn't contain the post. And every point of such a disk is less than a quarter turn away from the person's direction." },
+      { "t": "So the dog's angle and the person's angle always stay within a quarter turn of each other." },
+      { "t": "Over the whole walk, each of them turns a whole number of full turns, and those totals differ by less than half a turn. Two whole numbers that close must be equal." },
+      { "t": "So dog and person have the same winding number. Loops that stay close, compared to their distance from the origin, wind the same." }
+    ]
+  },
+  {
+    "id": "homotopy",
+    "tag": "11 · homotopy",
+    "lines": [
+      { "t": "Now let loops move. A homotopy is a continuous family of loops, one for each value of a second parameter s between zero and one, sliding one loop into another." },
+      { "t": "We package the whole family as one function H of two variables, s and t. It must be continuous in both together, every loop must close up, and none may touch the origin." },
+      { "t": "Claim: every loop in the family has the same winding number." },
+      { "t": "Here's why. H is continuous on a closed square, so it stays some definite distance m away from the origin, and a single delta works everywhere." },
+      { "t": "So we can pick a step size so small that changing s by one step moves every point of the loop by less than m." },
+      { "t": "Then neighboring loops are like person and dog, with a leash shorter than the distance to the post. They have the same winding number." },
+      { "t": "Walk from s equals zero to s equals one in finitely many such steps, and the winding number never changes." },
+      { "t": "If a loop were allowed to pass through the origin, all bets would be off. Slide this circle across the origin, and its winding number drops from one to zero." },
+      { "t": "That's why we forbid it. Winding number is a homotopy invariant: deforming a loop without crossing the origin can never change it." }
+    ]
+  },
+  {
+    "id": "kill",
+    "tag": "12 · step two",
+    "lines": [
+      { "t": "We're ready for step two. Suppose, for contradiction, that a retraction r existed, from the disk onto its boundary circle." },
+      { "t": "Use it to build a homotopy. For each s between zero and one, take the circle of radius s inside the disk, and push it through r. That gives a loop, gamma s, lying on the unit circle." },
+      { "t": "These loops never touch the origin, because they live on the unit circle. And H is continuous, because r is." },
+      { "t": "At s equals one, we're pushing the boundary circle itself through r. But r doesn't move boundary points, so gamma one is just the unit circle traced once. Winding number one." },
+      { "t": "At s equals zero, the circle of radius zero is just the center point, so gamma zero is a constant loop, sitting at r of the center. Winding number zero." },
+      { "t": "But winding number is a homotopy invariant, so one would have to equal zero. That's absurd. So no retraction can exist." },
+      { "t": "You can watch the failure with the most natural candidate, pushing points straight outward. Every shrinking circle still winds once, right until the very center, where there's no consistent direction at all." },
+      { "t": "That completes step two, and with it, Brouwer's fixed point theorem." }
+    ]
+  },
+  {
+    "id": "recap",
+    "tag": "the whole proof",
+    "lines": [
+      { "t": "Let's zoom out and see the whole argument in one view." },
+      { "t": "If a continuous f had no fixed point, rays from f of p through p would give a retraction of the disk onto its circle." },
+      { "t": "That retraction would deform the boundary loop, with winding number one, into a constant loop, with winding number zero." },
+      { "t": "But winding numbers can't change under deformation. Contradiction. So every continuous f has a fixed point." }
+    ]
+  },
+  {
+    "id": "algebra",
+    "tag": "13 · the algebra",
+    "lines": [
+      { "t": "So where's the algebra in algebraic topology?" },
+      { "t": "Loops can be combined: do one loop, then the other. When you do, their winding numbers add." },
+      { "t": "A group is a collection of things you can combine, with a do nothing element, and a way to undo each thing. Loops on the circle, counting deformable loops as the same, form a group called the fundamental group of the circle. And it's exactly the integers." },
+      { "t": "For the disk, every loop shrinks to a point by sliding straight toward the center. So the disk's fundamental group has only one element, which we call zero." },
+      { "t": "Continuous maps between spaces give maps between their groups, and doing two maps in a row matches doing the two group maps in a row." },
+      { "t": "Now include the circle into the disk, then retract back. The round trip doesn't move the circle at all. So on groups, the integers would travel through zero and come back unchanged." },
+      { "t": "But anything sent through zero comes out as zero. One can't come back as one. Impossible." },
+      { "t": "That's our whole proof, compressed into a line of algebra. A question about shapes became a question about numbers, and the numbers answered it." }
+    ]
+  },
+  {
+    "id": "further",
+    "tag": "14 · going further",
+    "lines": [
+      { "t": "The same idea works in every dimension. The n dimensional ball is all points within distance one of the center in n dimensional space, and its boundary is a sphere." },
+      { "t": "Loops can't detect the hollowness of an ordinary sphere, since every loop on it can be shrunk. But a stronger algebraic tool, called homology, can. It shows the sphere has a hole of its own dimension, and the ball has none." },
+      { "t": "The same retraction argument then proves Brouwer's theorem in every dimension: every continuous function from the n ball to itself has a fixed point." },
+      { "t": "And the exact shape doesn't matter. A square, a triangle, or any blob that can be continuously deformed into a disk, with a continuous way back, has the fixed point property too." },
+      { "t": "If h is that deformation, then h after f after h inverse is a continuous map of the disk to itself. Its fixed point, carried back by h inverse, is a fixed point of f." }
+    ]
+  },
+  {
+    "id": "outro",
+    "tag": "15 · why it matters",
+    "lines": [
+      { "t": "One last surprise. In 1950, John Nash used Brouwer's theorem to prove that every finite game has an equilibrium: a choice of strategies where no player can do better by changing only their own.", "s": "One last surprise. In nineteen fifty, John Nash used Brower's theorem to prove that every finite game has an equilibrium: a choice of strategies where no player can do better by changing only their own." },
+      { "t": "The set of all mixed strategies is shaped like a ball, and Nash built a continuous map that nudges every player toward better strategies. A fixed point is a state where no nudge helps. That's an equilibrium." },
+      { "t": "Notice what the theorem doesn't do: it never tells you where the fixed point is. It proves existence without construction. Ironically, Brouwer himself later grew uneasy with exactly that kind of proof." },
+      { "t": "And a fair warning about the coffee: real liquid isn't perfectly described by a continuous map of a disk, so treat it as a picture rather than a promise. The crumpled map, as long as it isn't torn, is the real thing." },
+      { "t": "So we started with a disk, a function, and a question about whether anything stays put. The answer came from counting how loops wind around a point." },
+      { "t": "That leap, from shapes to numbers, is the heart of algebraic topology. Thanks for watching." }
+    ]
+  }
+]
